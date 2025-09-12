@@ -18,6 +18,7 @@ class PasswordManager():
             file.write('=====PASSWORDS====\n')
 
     def __len__(self):
+        print('class len type')
         self.default_pass
 
     def __str__(self):
@@ -39,7 +40,7 @@ class PasswordManager():
         try:
             print('password created succesfullly')
             with open(self.filename, 'a') as file:
-                file.write(password).split('\n')
+                file.write(f'{password}\n')
         except ValueError:
             print('Value Error check the the lenght or password')
 
@@ -62,7 +63,9 @@ class PasswordManager():
 
         return passwords
 
-    def show_password(self, filename='password.txt'):
+    def show_password(self, filename='password.txt', pssword=None):
+        if pssword is None:
+            print('no password is here')
         console = Console()
         table = Table(
             title='PASSWORD'
@@ -78,7 +81,7 @@ class PasswordManager():
 
             console.print(table)
 
-    def remove_password(self, filename='password.txt'):
+    def remove_password(self, filename='password.txt', pwd=None):
         try:
             with open(filename, 'r') as file:
                 lines = file.readline()
@@ -87,7 +90,7 @@ class PasswordManager():
                     return
                 lines = lines[::-1]
                 with open(filename, 'w') as file:
-                    file.writelines()
+                    file.writelines(pwd)
                     print('password deleted successfully.')
         except FileNotFoundError:
             print('pass word file not found')
