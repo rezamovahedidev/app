@@ -4,74 +4,71 @@ from rich.table import Table
 from rich.console import Console
 
 
-class PasswordManager():
-
-    '''
-    a password manager return random passwords and save it
-    '''
+class PasswordManager:
+    """
+    A simple password manager:
+    - Generate random passwords (letters, numbers, mixed)
+    - Save passwords to a file
+    - Show passwords in CLI with rich tables
+    - Remove last password
+    """
 
     def __init__(self, filename='password.txt', default_pass=12):
         self.filename = filename
         self.default_pass = default_pass
 
+        # Initialize the file with a header if it does not exist
         with open(self.filename, 'w') as file:
-            file.write('=====PASSWORDS====\n')
+            file.write('===== PASSWORDS =====\n')
 
     def __len__(self):
-        print('class len type')
         self.default_pass
 
     def __str__(self):
-        self.filename
+        # Return filename string
+        return f"Password file: {self.filename}"
 
-    def g_random_password(self, lentgh=None):
-        if lentgh is None:
-            lentgh = self.default_pass
-        else:
-            chars = string.ascii_letters + string.ascii_uppercase + string.digits
-            passwords = ''.join(secrets.choice(chars) for _ in range(lentgh))
+    def g_random_password(self, length=None):
+        """Generate a random password with letters and digits"""
+        if length is None:
+            length = self.default_pass
 
-        return passwords
+        chars = string.ascii_letters + string.digits
+        password = ''.join(secrets.choice(chars) for _ in range(length))
+        return password
 
     def save_password(self, password):
-        '''
-        save password to file txt
-        '''
+        """Save a password to the file"""
         try:
-            print('password created succesfullly')
             with open(self.filename, 'a') as file:
-                file.write(f'{password}\n')
+                file.write(password).split('\n')
         except ValueError:
-            print('Value Error check the the lenght or password')
+            print("Value Error: check the password length.")
 
-    def number_password(self, lenght=None):
-        if lenght is None:
-            lenght = self.default_pass
+    def number_password(self, length=None):
+        """Generate a password only with digits"""
+        if length is None:
+            length = self.default_pass
 
-        number_pass = string.digits + string.digits
-        passwords = ''.join(secrets.choice(number_pass) for _ in range(lenght))
+        digits = string.digits
+        password = ''.join(secrets.choice(digits) for _ in range(length))
+        return password
 
-        return passwords
+    def string_password(self, length=None):
+        """Generate a password only with letters"""
+        if length is None:
+            length = self.default_pass
 
-    def string_password(self, lenght=None):
-        if lenght is None:
-            lenght = self.default_pass
+        letters = string.ascii_letters
+        password = ''.join(secrets.choice(letters) for _ in range(length))
+        return password
 
-        string_pass = string.ascii_letters + \
-            string.ascii_uppercase + string.ascii_lowercase
-        passwords = ''.join(secrets.choice(string_pass) for _ in range(lenght))
-
-        return passwords
-
-    def show_password(self, filename='password.txt', pssword=None):
-        if pssword is None:
-            print('no password is here')
+    def show_password(self, filename='password.txt'):
         console = Console()
-        table = Table(
-            title='PASSWORD'
-        )
-        table.add_column('ID', style='green')
-        table.add_column('Password', style='red')
+        table = Table(title="PASSWORDS")
+
+        table.add_column("ID", style="green")
+        table.add_column("Password", style="red")
 
         with open(filename, 'r') as file:
             for i, line in enumerate(file, start=1):
@@ -79,9 +76,9 @@ class PasswordManager():
                     pwd = line.strip()
                     table.add_row(str(i), pwd)
 
-            console.print(table)
+        console.print(table)
 
-    def remove_password(self, filename='password.txt', pwd=None):
+    def remove_password(self, filename='password.txt'):
         try:
             with open(filename, 'r') as file:
                 lines = file.readline()
@@ -90,10 +87,11 @@ class PasswordManager():
                     return
                 lines = lines[::-1]
                 with open(filename, 'w') as file:
-                    file.writelines(pwd)
+                    file.writelines()
                     print('password deleted successfully.')
         except FileNotFoundError:
-            print('pass word file not found')
+            print("Password file not found.")
 
     def encrypt_password(self):
+        """Placeholder for future encryption feature"""
         pass
